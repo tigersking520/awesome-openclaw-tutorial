@@ -1,0 +1,68 @@
+---
+import type { Props } from '@astrojs/starlight/props';
+import Default from '@astrojs/starlight/components/Head.astro';
+/**
+ * 自定义 Head 组件
+ * 注入阅读进度条 + 滚动入视口动画（Intersection Observer）
+ */
+---
+<Default {...Astro.props} />
+<script is:inline>
+// ── 阅读进度条 ──
+document.addEventListener('DOMContentLoaded', () => {
+  const progressBar = document.body;
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.setProperty('--reading-progress', progress + '%');
+  }
+
+  // 用 CSS 自定义属性驱动 body::before 宽度
+  const style = document.createElement('style');
+  style.textContent = `
+    body::before {
+      width: var(--reading-progress, 0%) !important;
+    }
+  `;
+  document.head.appendChild(style);
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+});
+
+// ── 滚动入视口动画（Intersection Observer）──
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // 只触发一次
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px',
+    }
+  );
+
+  // 对所有 Markdown 中的 h2、h3、blockquote、pre、table、img 添加 reveal 效果
+  const selectors = [
+    '.sl-markdown-content h2',
+    '.sl-markdown-content h3',
+    '.sl-markdown-content blockquote',
+    '.sl-markdown-content pre',
+    '.sl-markdown-content table',
+    '.sl-markdown-content img:not([src*="shields.io"])',
+  ];
+
+  document.querySelectorAll(selectors.join(', ')).forEach((el) => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+});
+</script>

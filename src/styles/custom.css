@@ -1,0 +1,489 @@
+/* ================================================================
+   🦞 Awesome OpenClaw Tutorial — 全局自定义主题与动画
+   基于 Starlight CSS Custom Properties 覆盖
+   ================================================================ */
+
+/* ── 1. 字体系统覆盖 ── */
+:root {
+	--sl-font: 'Noto Sans SC', 'Space Grotesk', -apple-system, BlinkMacSystemFont,
+		'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+	--sl-font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+/* ── 2. 深海蓝绿 + 珊瑚橙主题色 ── */
+:root {
+	/* 主色调（Accent） - 珊瑚橙渐变 */
+	--sl-color-accent-low: hsl(8, 60%, 18%);
+	--sl-color-accent: hsl(8, 100%, 64%);
+	--sl-color-accent-high: hsl(8, 100%, 92%);
+
+	/* 背景色 - 明亮通透 */
+	--sl-color-bg-nav: hsla(180, 20%, 97%, 0.85);
+	--sl-color-bg-sidebar: hsla(180, 15%, 96%, 0.8);
+	--sl-color-hairline-light: hsl(180, 15%, 90%);
+	--sl-color-hairline-shade: hsl(180, 10%, 85%);
+
+	/* 内容区宽度 */
+	--sl-content-width: 55rem;
+	--sl-sidebar-width: 18rem;
+}
+
+/* 暗色模式 */
+:root[data-theme='dark'] {
+	--sl-color-accent-low: hsl(8, 80%, 12%);
+	--sl-color-accent: hsl(8, 100%, 68%);
+	--sl-color-accent-high: hsl(8, 100%, 92%);
+
+	--sl-color-bg-nav: hsla(190, 30%, 8%, 0.9);
+	--sl-color-bg-sidebar: hsla(190, 25%, 7%, 0.85);
+	--sl-color-hairline-light: hsl(190, 15%, 18%);
+	--sl-color-hairline-shade: hsl(190, 10%, 14%);
+}
+
+/* ── 3. 全局毛玻璃效果 ── */
+nav.sidebar,
+header {
+	backdrop-filter: blur(14px) saturate(1.6);
+	-webkit-backdrop-filter: blur(14px) saturate(1.6);
+}
+
+/* ── 4. 滚动行为与全局丝滑感 ── */
+html {
+	scroll-behavior: smooth;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+	width: 7px;
+	height: 7px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: hsl(180, 15%, 70%);
+	border-radius: 10px;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb {
+	background: hsl(180, 15%, 30%);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--sl-color-accent);
+}
+
+/* ── 5. 阅读进度条 ── */
+body::before {
+	content: '';
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 0%;
+	height: 3px;
+	background: linear-gradient(
+		90deg,
+		hsl(8, 100%, 64%),
+		hsl(28, 100%, 60%),
+		hsl(8, 100%, 64%)
+	);
+	z-index: 9999;
+	transition: width 0.1s linear;
+	box-shadow: 0 0 10px hsla(8, 100%, 64%, 0.5);
+}
+
+/* ── 6. 内容进场动画 —— 淡入上浮 ── */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* 主内容区进场动画 */
+.sl-markdown-content {
+	animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 侧边栏项渐入 */
+nav.sidebar ul li {
+	animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 逐项延迟（最多20项） */
+nav.sidebar ul li:nth-child(1) { animation-delay: 0.05s; }
+nav.sidebar ul li:nth-child(2) { animation-delay: 0.08s; }
+nav.sidebar ul li:nth-child(3) { animation-delay: 0.11s; }
+nav.sidebar ul li:nth-child(4) { animation-delay: 0.14s; }
+nav.sidebar ul li:nth-child(5) { animation-delay: 0.17s; }
+nav.sidebar ul li:nth-child(6) { animation-delay: 0.20s; }
+nav.sidebar ul li:nth-child(7) { animation-delay: 0.23s; }
+nav.sidebar ul li:nth-child(8) { animation-delay: 0.26s; }
+nav.sidebar ul li:nth-child(9) { animation-delay: 0.29s; }
+nav.sidebar ul li:nth-child(10) { animation-delay: 0.32s; }
+
+/* ── 7. 侧边栏悬浮交互 ── */
+nav.sidebar a {
+	transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	border-radius: 6px;
+	position: relative;
+}
+
+nav.sidebar a:hover {
+	transform: translateX(4px);
+	background: hsla(8, 100%, 64%, 0.08);
+}
+
+nav.sidebar a[aria-current='page'] {
+	background: hsla(8, 100%, 64%, 0.12);
+	border-left: 3px solid var(--sl-color-accent);
+	font-weight: 600;
+}
+
+/* ── 8. 标题样式增强 ── */
+.sl-markdown-content h1 {
+	font-family: 'Space Grotesk', var(--sl-font);
+	font-weight: 700;
+	letter-spacing: -0.5px;
+	background: linear-gradient(135deg, hsl(180, 40%, 25%) 0%, hsl(8, 80%, 55%) 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+:root[data-theme='dark'] .sl-markdown-content h1 {
+	background: linear-gradient(135deg, hsl(180, 60%, 70%) 0%, hsl(8, 100%, 72%) 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.sl-markdown-content h2 {
+	font-family: 'Space Grotesk', var(--sl-font);
+	font-weight: 600;
+	letter-spacing: -0.3px;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid var(--sl-color-hairline-light);
+	position: relative;
+}
+
+.sl-markdown-content h2::after {
+	content: '';
+	position: absolute;
+	bottom: -2px;
+	left: 0;
+	width: 60px;
+	height: 2px;
+	background: var(--sl-color-accent);
+	border-radius: 2px;
+	transition: width 0.3s ease;
+}
+
+.sl-markdown-content h2:hover::after {
+	width: 120px;
+}
+
+/* ── 9. 代码块增强 ── */
+.sl-markdown-content pre {
+	border-radius: 10px;
+	border: 1px solid var(--sl-color-hairline-light);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+	transition: box-shadow 0.3s ease, transform 0.3s ease;
+	position: relative;
+	overflow: hidden;
+}
+
+.sl-markdown-content pre:hover {
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+	transform: translateY(-2px);
+}
+
+:root[data-theme='dark'] .sl-markdown-content pre {
+	border-color: hsl(190, 15%, 20%);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme='dark'] .sl-markdown-content pre:hover {
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* 行内代码 */
+.sl-markdown-content :not(pre) > code {
+	background: hsla(8, 60%, 60%, 0.1);
+	color: hsl(8, 80%, 45%);
+	padding: 0.15em 0.4em;
+	border-radius: 4px;
+	font-size: 0.88em;
+	border: 1px solid hsla(8, 60%, 60%, 0.15);
+	transition: all 0.2s ease;
+}
+
+:root[data-theme='dark'] .sl-markdown-content :not(pre) > code {
+	background: hsla(8, 80%, 64%, 0.12);
+	color: hsl(8, 100%, 78%);
+	border-color: hsla(8, 80%, 64%, 0.2);
+}
+
+/* ── 10. 表格增强 ── */
+.sl-markdown-content table {
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid var(--sl-color-hairline-light);
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.sl-markdown-content table thead {
+	background: linear-gradient(
+		135deg,
+		hsl(180, 35%, 20%) 0%,
+		hsl(180, 30%, 30%) 100%
+	);
+}
+
+:root[data-theme='dark'] .sl-markdown-content table thead {
+	background: linear-gradient(
+		135deg,
+		hsl(190, 40%, 12%) 0%,
+		hsl(190, 30%, 18%) 100%
+	);
+}
+
+.sl-markdown-content table th {
+	color: #fff;
+	font-weight: 600;
+	font-family: 'Space Grotesk', var(--sl-font);
+	padding: 0.85rem 1.1rem;
+	letter-spacing: 0.3px;
+}
+
+.sl-markdown-content table tbody tr {
+	transition: background 0.2s ease;
+}
+
+.sl-markdown-content table tbody tr:hover {
+	background: hsla(8, 100%, 64%, 0.04);
+}
+
+:root[data-theme='dark'] .sl-markdown-content table tbody tr:hover {
+	background: hsla(8, 100%, 64%, 0.06);
+}
+
+/* ── 11. 引用块美化 ── */
+.sl-markdown-content blockquote {
+	border-left: 4px solid var(--sl-color-accent);
+	background: linear-gradient(
+		135deg,
+		hsla(180, 30%, 50%, 0.05) 0%,
+		hsla(8, 60%, 60%, 0.03) 100%
+	);
+	border-radius: 0 10px 10px 0;
+	padding: 1rem 1.5rem;
+	position: relative;
+	overflow: hidden;
+}
+
+.sl-markdown-content blockquote::before {
+	content: '"';
+	position: absolute;
+	top: 0.2rem;
+	left: 0.8rem;
+	font-size: 3rem;
+	color: var(--sl-color-accent);
+	opacity: 0.15;
+	font-family: Georgia, serif;
+	line-height: 1;
+}
+
+/* ── 12. 图片样式增强 ── */
+.sl-markdown-content img {
+	border-radius: 10px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+	border: 1px solid var(--sl-color-hairline-light);
+	transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.4s ease;
+}
+
+.sl-markdown-content img:hover {
+	transform: scale(1.02);
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 徽章图片不应用悬浮效果 */
+.sl-markdown-content img[src*='shields.io'],
+.sl-markdown-content img[src*='img.shields'] {
+	box-shadow: none;
+	border: none;
+	border-radius: 0;
+}
+
+.sl-markdown-content img[src*='shields.io']:hover,
+.sl-markdown-content img[src*='img.shields']:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+/* ── 13. 链接悬浮微交互 ── */
+.sl-markdown-content a:not([class]) {
+	color: var(--sl-color-accent);
+	text-decoration: none;
+	position: relative;
+	transition: color 0.2s ease;
+}
+
+.sl-markdown-content a:not([class])::after {
+	content: '';
+	position: absolute;
+	bottom: -1px;
+	left: 0;
+	width: 0;
+	height: 1.5px;
+	background: var(--sl-color-accent);
+	transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sl-markdown-content a:not([class]):hover::after {
+	width: 100%;
+}
+
+/* ── 14. 分割线增强 ── */
+.sl-markdown-content hr {
+	border: none;
+	border-top: 2px solid var(--sl-color-hairline-light);
+	margin: 3rem 0;
+	position: relative;
+}
+
+.sl-markdown-content hr::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 50px;
+	height: 3px;
+	background: var(--sl-color-accent);
+	border-radius: 10px;
+}
+
+/* ── 15. 列表标记美化 ── */
+.sl-markdown-content ul li::marker {
+	color: var(--sl-color-accent);
+}
+
+.sl-markdown-content ol li::marker {
+	color: hsl(180, 40%, 35%);
+	font-weight: 600;
+}
+
+:root[data-theme='dark'] .sl-markdown-content ol li::marker {
+	color: hsl(180, 60%, 65%);
+}
+
+/* ── 16. Starlight Aside/Alert 卡片增强 ── */
+.starlight-aside {
+	border-radius: 10px !important;
+	backdrop-filter: blur(8px);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.starlight-aside:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ── 17. 页面头部 Hero（如果使用 index 首页） ── */
+.hero {
+	position: relative;
+	overflow: hidden;
+}
+
+.hero::before {
+	content: '';
+	position: absolute;
+	top: -50%;
+	right: -30%;
+	width: 80%;
+	height: 200%;
+	background: radial-gradient(
+		ellipse at center,
+		hsla(8, 100%, 64%, 0.06) 0%,
+		transparent 70%
+	);
+	pointer-events: none;
+	animation: heroGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+	0% {
+		transform: translate(0, 0) scale(1);
+		opacity: 0.4;
+	}
+	100% {
+		transform: translate(-5%, 10%) scale(1.1);
+		opacity: 0.7;
+	}
+}
+
+/* ── 18. 滚动进入视口动画（Intersection Observer 驱动） ── */
+.reveal {
+	opacity: 0;
+	transform: translateY(30px);
+	transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* ── 19. 响应式优化 ── */
+@media (max-width: 50rem) {
+	:root {
+		--sl-content-width: 100%;
+	}
+
+	.sl-markdown-content h1 {
+		font-size: 1.75rem;
+	}
+
+	.sl-markdown-content h2 {
+		font-size: 1.35rem;
+	}
+}
+
+/* ── 20. 打印样式 ── */
+@media print {
+	nav.sidebar,
+	header,
+	.right-sidebar {
+		display: none !important;
+	}
+
+	.sl-markdown-content {
+		animation: none;
+	}
+}
